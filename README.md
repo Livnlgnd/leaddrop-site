@@ -59,6 +59,27 @@ point the domain there. Pages is best used as a fast marketing layer in front of
 The workflow `.github/workflows/pages.yml` deploys `docs/` using GitHub's official
 Pages actions. Repository settings → Pages → Source: **GitHub Actions**.
 
+## Publishing with payment links or a custom domain
+
+Use `publish.ps1` from the repo root (it rebuilds `docs/`, commits, and pushes):
+
+```powershell
+# Keep the GitHub Pages URL
+.\publish.ps1 -OneTime "https://buy.stripe.com/..." `
+              -Subscription "https://buy.stripe.com/..."
+
+# Custom domain (serves at the root, writes docs/CNAME)
+.\publish.ps1 -Domain "leads.example.com" `
+              -OneTime "https://buy.stripe.com/..." `
+              -Subscription "https://buy.stripe.com/..."
+
+# Lemon Squeezy instead of Stripe
+.\publish.ps1 -Provider lemonsqueezy -OneTime "..." -Subscription "..."
+```
+
+For a custom domain, add a DNS `CNAME` record for the subdomain pointing to
+`livnlgnd.github.io`, then enable **Enforce HTTPS** in the repository's Pages settings.
+
 ## Local preview
 
 ```powershell
