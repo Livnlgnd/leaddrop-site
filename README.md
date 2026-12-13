@@ -37,6 +37,21 @@ python -m leadengine.static_build `
 
 Rebuild and commit `docs/` whenever inventory changes.
 
+## Support page
+
+`/support` has a contact form and direct email. On Pages the form falls back to
+`mailto:` because static hosting cannot accept POSTs. To make it submit directly, deploy
+the Python app and rebuild with:
+
+```powershell
+$env:SUPPORT_FORM_ENDPOINT="https://app.yourdomain.com"
+$env:SUPPORT_EMAIL="support@yourdomain.com"
+.\publish.ps1
+```
+
+The Python app stores tickets, sends an automatic acknowledgement with a ticket ID, and
+exposes an admin inbox with reply/close/reopen and IMAP sync.
+
 ## GitHub Pages limitations (important)
 
 Pages is static hosting. It cannot run:
