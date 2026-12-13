@@ -1,0 +1,67 @@
+# LeadDrop — static storefront
+
+Live site: **https://livnlgnd.github.io/leaddrop-site/**
+
+This repository contains the GitHub Pages build of the LeadDrop storefront: landing
+page, pack catalog, pack detail pages, redacted samples, pricing, FAQ, and legal pages.
+
+## What is here
+
+```
+docs/                     generated static site (deployed by Actions)
+  index.html              landing page
+  catalog/                45 industry/state packs
+  pack/<key>/             13 pack detail pages with samples
+  sample/<key>/           per-niche redacted sample pages
+  pricing/ faq/ how-it-works/ legal/ thanks/
+  static/                 styles.css, site.js, favicon.svg
+  robots.txt sitemap.xml 404.html .nojekyll
+.github/workflows/pages.yml
+```
+
+Everything is server-rendered at build time, so pages work without JavaScript.
+JavaScript only adds catalog filters, mobile navigation, and sample dropdowns.
+
+## How it is generated
+
+From the LeadDrop engine (`leadengine` package), against the local SQLite inventory:
+
+```powershell
+python -m leadengine.static_build `
+  --out C:\Users\belld\leaddrop-site\docs `
+  --base /leaddrop-site `
+  --public-url https://livnlgnd.github.io/leaddrop-site `
+  --payment-one-time    "https://buy.stripe.com/..." `
+  --payment-subscription "https://buy.stripe.com/..."
+```
+
+Rebuild and commit `docs/` whenever inventory changes.
+
+## GitHub Pages limitations (important)
+
+Pages is static hosting. It cannot run:
+
+- the Python API (`/api/*`)
+- Stripe/Lemon Squeezy webhooks
+- SQLite inventory
+- signed download tokens or ZIP delivery
+
+So this deployment is the **storefront and catalog**. Buy buttons point to hosted
+payment links (or a prefilled order email if no link is configured). Fulfillment —
+webhook → token → emailed ZIP — must run on the Python app or a serverless
+equivalent (Render, Fly.io, Cloudflare Workers + R2, etc.).
+
+If you want the full zero-touch flow on one host, deploy the Python app instead and
+point the domain there. Pages is best used as a fast marketing layer in front of it.
+
+## Enabling Pages
+
+The workflow `.github/workflows/pages.yml` deploys `docs/` using GitHub's official
+Pages actions. Repository settings → Pages → Source: **GitHub Actions**.
+
+## Local preview
+
+```powershell
+python -m http.server 8899 --directory C:\Users\belld\_pages
+# open http://127.0.0.1:8899/leaddrop-site/
+```

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the website buyer intent score works — LeadDrop</title>
+<meta name="description" content="The exact signals and weights behind LeadDrop&#x27;s 0-100 website buying intent score, plus how data is collected, verified, and refreshed.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://livnlgnd.github.io/leaddrop-site/how-it-works">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeadDrop">
+<meta property="og:title" content="How the website buyer intent score works — LeadDrop">
+<meta property="og:description" content="The exact signals and weights behind LeadDrop&#x27;s 0-100 website buying intent score, plus how data is collected, verified, and refreshed.">
+<meta property="og:url" content="https://livnlgnd.github.io/leaddrop-site/how-it-works">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How the website buyer intent score works — LeadDrop">
+<meta name="twitter:description" content="The exact signals and weights behind LeadDrop&#x27;s 0-100 website buying intent score, plus how data is collected, verified, and refreshed.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="/leaddrop-site/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/leaddrop-site/static/styles.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/leaddrop-site/"><span class="brand-mark">L</span>
+      <span>LeadDrop<small>Website buyer intent</small></span></a>
+    <nav class="nav-links" id="nav-links"><a href="/leaddrop-site/catalog/" class="">Packs</a><a href="/leaddrop-site/sample/" class="">Live sample</a><a href="/leaddrop-site/how-it-works/" class="active">How it works</a><a href="/leaddrop-site/pricing/" class="">Pricing</a><a href="/leaddrop-site/faq/" class="">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="/leaddrop-site/catalog/">Browse packs</a>
+    </div>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+
+<section class="page-head"><div class="container">
+  <div class="crumbs"><a href="/leaddrop-site/">Home</a> / How it works</div>
+  <h1>How the buyer intent score works</h1>
+  <p>No black box. Every signal below is observable on the public website, and the reason
+  tags are included with each row so you can see exactly why a company scored.</p>
+</div></section>
+<section class="section tight" style="padding-top:0"><div class="container">
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Collect</h3>
+      <p>Public business listings, company websites, and public profiles. Robots.txt is
+      respected and requests are rate-limited.</p></div>
+    <div class="step"><div class="n">2</div><h3>Normalize &amp; dedupe</h3>
+      <p>Company names, root domains, and phone numbers are standardized. Duplicates merge
+      by domain first, then phone.</p></div>
+    <div class="step"><div class="n">3</div><h3>Enrich</h3>
+      <p>Decision-maker names and roles where published. Emails are syntax-checked and
+      MX-tested; the status is exported so you know what you have.</p></div>
+    <div class="step"><div class="n">4</div><h3>Score</h3>
+      <p>The site is fetched and tested for the conditions listed below. Weights sum to a
+      0–100 score, capped at 100.</p></div>
+  </div>
+
+  <div class="prose" style="margin-top:44px">
+    <h2>Signals and weights</h2>
+    <ul>
+      <li><strong>No website (40)</strong> — no domain found, or the domain does not resolve.</li>
+      <li><strong>Broken site (35)</strong> — HTTP 4xx/5xx, timeout, expired domain, or a parked page.</li>
+      <li><strong>Hiring web roles (15)</strong> — careers page mentions web developer, designer, UX, or marketing roles.</li>
+      <li><strong>No HTTPS (12)</strong> — site loads over HTTP only.</li>
+      <li><strong>Ads without conversion readiness (12)</strong> — an ad pixel is present while the site is slow, broken, non-mobile, or insecure.</li>
+      <li><strong>Not mobile (10)</strong> — no viewport meta tag.</li>
+      <li><strong>Slow load (10)</strong> — home page took longer than four seconds.</li>
+      <li><strong>Legacy tech (8)</strong> — old CMS version, table layout, Flash, or front-page-era markup.</li>
+      <li><strong>Invalid certificate (8)</strong> — TLS validation failed.</li>
+      <li><strong>New business (8)</strong> — domain registered within the last 12 months.</li>
+      <li><strong>Recent funding (10)</strong> — a funding signal supplied with the source record.</li>
+    </ul>
+    <h2>What the score is not</h2>
+    <p>It is a prioritization heuristic. A high score means the website conditions are poor
+    and the company is a plausible buyer for web services. It does not mean the company has
+    budget, is in-market this month, or has agreed to be contacted. Treat it as a reason to
+    look, not a promise of conversion.</p>
+    <h2>Email verification</h2>
+    <p>Every exported email carries one of four statuses: <code>mx_ok</code> (valid syntax and
+    the domain publishes mail exchangers), <code>syntax_ok</code> (valid syntax, MX lookup
+    unavailable at scan time), <code>mx_missing</code> (domain has no mail exchanger), or
+    <code>unknown</code>. We do not claim inbox-level verification, because that requires
+    sending mail, which we do not do on your behalf.</p>
+    <h2>Refresh cadence</h2>
+    <p>One-time packs reflect the scan date in their manifest. Weekly subscribers receive a
+    delta pack containing only leads discovered since their last drop.</p>
+  </div>
+
+  <div style="margin-top:34px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn btn-primary" href="/leaddrop-site/catalog/">Browse packs</a>
+    <a class="btn" href="/leaddrop-site/sample/">See a live sample</a>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="brand" href="/leaddrop-site/"><span class="brand-mark">L</span>
+        <span>LeadDrop<small>Website buyer intent</small></span></a>
+      <p style="margin-top:14px;max-width:320px">Verified B2B contact data scored for website
+      buying intent. Built from public business sources, delivered as sell-ready files.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4>
+      <a href="/leaddrop-site/catalog/">Lead packs</a><a href="/leaddrop-site/sample/">Live sample</a>
+      <a href="/leaddrop-site/pricing/">Pricing</a><a href="/leaddrop-site/how-it-works/">How it works</a>
+    </div>
+    <div class="footer-col"><h4>Company</h4>
+      <a href="/leaddrop-site/faq/">FAQ</a><a href="mailto:support@example.com">Contact</a>
+      
+    </div>
+    <div class="footer-col"><h4>Legal</h4>
+      <a href="/leaddrop-site/legal/privacy/">Privacy</a><a href="/leaddrop-site/legal/terms/">Terms</a>
+      <a href="/leaddrop-site/legal/data-policy/">Data policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LeadDrop. B2B data compiled from public business sources.</span>
+    <span>Verification dates are published on every record and in every manifest.</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="checkout-modal">
+  <div class="modal">
+    <h3>Complete your order</h3>
+    <p class="summary" id="co-summary">—</p>
+    <div class="field">
+      <label for="co-email">Email for delivery</label>
+      <input id="co-email" type="email" placeholder="you@agency.com" autocomplete="email">
+    </div>
+    <p class="tiny muted" style="margin:0">Receipt and a 72-hour download link are sent here.
+      No account required.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="button" id="co-submit">Continue to checkout</button>
+    </div>
+  </div>
+</div>
+<script src="/leaddrop-site/static/site.js" defer></script>
+</body>
+</html>

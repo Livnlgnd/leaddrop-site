@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — LeadDrop B2B lead packs</title>
+<meta name="description" content="Answers about data sources, email verification, intent scoring, licensing, refunds, and weekly subscriptions.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://livnlgnd.github.io/leaddrop-site/faq">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeadDrop">
+<meta property="og:title" content="FAQ — LeadDrop B2B lead packs">
+<meta property="og:description" content="Answers about data sources, email verification, intent scoring, licensing, refunds, and weekly subscriptions.">
+<meta property="og:url" content="https://livnlgnd.github.io/leaddrop-site/faq">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ — LeadDrop B2B lead packs">
+<meta name="twitter:description" content="Answers about data sources, email verification, intent scoring, licensing, refunds, and weekly subscriptions.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="/leaddrop-site/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/leaddrop-site/static/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What exactly am I buying?", "acceptedAnswer": {"@type": "Answer", "text": "A dataset of business records for one industry and one state: company name, location, website, phone, decision-maker contact where published, email with verification status, a 0\u2013100 website buying intent score, and the reason tags behind it. Delivered as CSV and formatted XLSX, plus a README manifest."}}, {"@type": "Question", "name": "Where does the data come from?", "acceptedAnswer": {"@type": "Answer", "text": "Public business sources: company websites, public directories, and public business profiles. We do not buy consumer data, scrape logged-in areas, or bypass paywalls. Robots.txt is respected and requests are rate-limited."}}, {"@type": "Question", "name": "Is this consumer data?", "acceptedAnswer": {"@type": "Answer", "text": "No. Records are businesses and business contact details published by the company. The product is intended for B2B outreach to the business, not for targeting individuals in their personal capacity."}}, {"@type": "Question", "name": "How are emails verified?", "acceptedAnswer": {"@type": "Answer", "text": "Syntax is checked, then the domain's MX records are queried. The export labels each email mx_ok, syntax_ok, mx_missing, or unknown. We do not perform inbox-level SMTP probing because that requires sending mail and can damage sender reputation."}}, {"@type": "Question", "name": "What does the intent score mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is a 0\u2013100 heuristic built from observable website conditions: no site, broken site, missing SSL, non-mobile layout, slow load, legacy platform, ad pixels on an unready site, web-hiring signals, new registration, and funding signals. High means the site needs work; it is not a promise that the company will buy."}}, {"@type": "Question", "name": "How current is the data?", "acceptedAnswer": {"@type": "Answer", "text": "Every record carries a last-verified date, and every pack manifest carries the scan timestamp. One-time packs are a snapshot; weekly subscribers receive only newly discovered leads in each delta."}}, {"@type": "Question", "name": "What if a record is wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to your receipt within 14 days with the company name. If the domain is dead, the phone is disconnected, or the row is a duplicate, we replace it or refund the pack."}}, {"@type": "Question", "name": "Can I resell the dataset?", "acceptedAnswer": {"@type": "Answer", "text": "No. The license is for internal business use by the purchasing organization. You may use the data for your own outreach and analysis, but you may not redistribute, publish, or resell the file. See the terms."}}, {"@type": "Question", "name": "Do you guarantee meetings or replies?", "acceptedAnswer": {"@type": "Answer", "text": "No. The pack is a prioritized prospect list, not a lead-generation guarantee. Response rates depend on your offer, copy, and follow-up."}}, {"@type": "Question", "name": "How do subscriptions work?", "acceptedAnswer": {"@type": "Answer", "text": "After checkout you receive the current full pack. Each week, if new leads have been detected in your niche, you get a delta pack by email with a fresh 72-hour link. Cancel by replying to any drop email."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Checkout collects an email for delivery. There is no login, dashboard, or seat management."}}, {"@type": "Question", "name": "What if my niche is not listed?", "acceptedAnswer": {"@type": "Answer", "text": "Inventory is generated in batches by industry and state. If a niche is missing, email us and it can be added to the next batch."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/leaddrop-site/"><span class="brand-mark">L</span>
+      <span>LeadDrop<small>Website buyer intent</small></span></a>
+    <nav class="nav-links" id="nav-links"><a href="/leaddrop-site/catalog/" class="">Packs</a><a href="/leaddrop-site/sample/" class="">Live sample</a><a href="/leaddrop-site/how-it-works/" class="">How it works</a><a href="/leaddrop-site/pricing/" class="">Pricing</a><a href="/leaddrop-site/faq/" class="active">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="/leaddrop-site/catalog/">Browse packs</a>
+    </div>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+
+<section class="page-head"><div class="container">
+  <div class="crumbs"><a href="/leaddrop-site/">Home</a> / FAQ</div>
+  <h1>Frequently asked questions</h1>
+  <p>Data source, verification, licensing, delivery, and what the score actually means.</p>
+</div></section>
+<section class="section tight" style="padding-top:0"><div class="container">
+  <div class="faq"><details><summary>What exactly am I buying?</summary><div class="a"><p>A dataset of business records for one industry and one state: company name, location, website, phone, decision-maker contact where published, email with verification status, a 0–100 website buying intent score, and the reason tags behind it. Delivered as CSV and formatted XLSX, plus a README manifest.</p></div></details><details><summary>Where does the data come from?</summary><div class="a"><p>Public business sources: company websites, public directories, and public business profiles. We do not buy consumer data, scrape logged-in areas, or bypass paywalls. Robots.txt is respected and requests are rate-limited.</p></div></details><details><summary>Is this consumer data?</summary><div class="a"><p>No. Records are businesses and business contact details published by the company. The product is intended for B2B outreach to the business, not for targeting individuals in their personal capacity.</p></div></details><details><summary>How are emails verified?</summary><div class="a"><p>Syntax is checked, then the domain&#x27;s MX records are queried. The export labels each email mx_ok, syntax_ok, mx_missing, or unknown. We do not perform inbox-level SMTP probing because that requires sending mail and can damage sender reputation.</p></div></details><details><summary>What does the intent score mean?</summary><div class="a"><p>It is a 0–100 heuristic built from observable website conditions: no site, broken site, missing SSL, non-mobile layout, slow load, legacy platform, ad pixels on an unready site, web-hiring signals, new registration, and funding signals. High means the site needs work; it is not a promise that the company will buy.</p></div></details><details><summary>How current is the data?</summary><div class="a"><p>Every record carries a last-verified date, and every pack manifest carries the scan timestamp. One-time packs are a snapshot; weekly subscribers receive only newly discovered leads in each delta.</p></div></details><details><summary>What if a record is wrong?</summary><div class="a"><p>Reply to your receipt within 14 days with the company name. If the domain is dead, the phone is disconnected, or the row is a duplicate, we replace it or refund the pack.</p></div></details><details><summary>Can I resell the dataset?</summary><div class="a"><p>No. The license is for internal business use by the purchasing organization. You may use the data for your own outreach and analysis, but you may not redistribute, publish, or resell the file. See the terms.</p></div></details><details><summary>Do you guarantee meetings or replies?</summary><div class="a"><p>No. The pack is a prioritized prospect list, not a lead-generation guarantee. Response rates depend on your offer, copy, and follow-up.</p></div></details><details><summary>How do subscriptions work?</summary><div class="a"><p>After checkout you receive the current full pack. Each week, if new leads have been detected in your niche, you get a delta pack by email with a fresh 72-hour link. Cancel by replying to any drop email.</p></div></details><details><summary>Do I need an account?</summary><div class="a"><p>No. Checkout collects an email for delivery. There is no login, dashboard, or seat management.</p></div></details><details><summary>What if my niche is not listed?</summary><div class="a"><p>Inventory is generated in batches by industry and state. If a niche is missing, email us and it can be added to the next batch.</p></div></details></div>
+  <div class="center" style="margin-top:26px">
+    <p class="muted">Still have a question?</p>
+    <a class="btn" href="mailto:support@example.com">Email us</a>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="brand" href="/leaddrop-site/"><span class="brand-mark">L</span>
+        <span>LeadDrop<small>Website buyer intent</small></span></a>
+      <p style="margin-top:14px;max-width:320px">Verified B2B contact data scored for website
+      buying intent. Built from public business sources, delivered as sell-ready files.</p>
+    </div>
+    <div class="footer-col"><h4>Product</h4>
+      <a href="/leaddrop-site/catalog/">Lead packs</a><a href="/leaddrop-site/sample/">Live sample</a>
+      <a href="/leaddrop-site/pricing/">Pricing</a><a href="/leaddrop-site/how-it-works/">How it works</a>
+    </div>
+    <div class="footer-col"><h4>Company</h4>
+      <a href="/leaddrop-site/faq/">FAQ</a><a href="mailto:support@example.com">Contact</a>
+      
+    </div>
+    <div class="footer-col"><h4>Legal</h4>
+      <a href="/leaddrop-site/legal/privacy/">Privacy</a><a href="/leaddrop-site/legal/terms/">Terms</a>
+      <a href="/leaddrop-site/legal/data-policy/">Data policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LeadDrop. B2B data compiled from public business sources.</span>
+    <span>Verification dates are published on every record and in every manifest.</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="checkout-modal">
+  <div class="modal">
+    <h3>Complete your order</h3>
+    <p class="summary" id="co-summary">—</p>
+    <div class="field">
+      <label for="co-email">Email for delivery</label>
+      <input id="co-email" type="email" placeholder="you@agency.com" autocomplete="email">
+    </div>
+    <p class="tiny muted" style="margin:0">Receipt and a 72-hour download link are sent here.
+      No account required.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="button" id="co-submit">Continue to checkout</button>
+    </div>
+  </div>
+</div>
+<script src="/leaddrop-site/static/site.js" defer></script>
+</body>
+</html>
