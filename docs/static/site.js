@@ -66,6 +66,57 @@
     });
   });
 
+  // Support form
+  const supportForm = $("#support-form");
+  if (supportForm) {
+    supportForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = $("#support-status");
+      const button = $("#sp-submit");
+      const name = ($("#sp-name") || {}).value || "";
+      const email = ($("#sp-email") || {}).value || "";
+      const subject = ($("#sp-subject") || {}).value || "";
+      const message = ($("#sp-message") || {}).value || "";
+      const endpoint = supportForm.dataset.endpoint || "";
+      const supportEmail = supportForm.dataset.email || "support@example.com";
+
+      if (!email || !email.includes("@") || message.trim().length < 5) {
+        if (status) status.textContent = "Add a valid email and a short message.";
+        return;
+      }
+      if (!endpoint) {
+        const mailSubject = encodeURIComponent(subject || "Support request");
+        const mailBody = encodeURIComponent(
+          message + "\n\n— " + (name || email) + "\n" + email);
+        window.location.href = "mailto:" + supportEmail + "?subject="
+          + mailSubject + "&body=" + mailBody;
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Sending…";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, subject, message, company: "" }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Could not send the message.");
+        supportForm.reset();
+        if (status) {
+          status.innerHTML = "Thanks — your ticket is <strong>"
+            + escapeHtml(data.ticket) + "</strong>. A confirmation is on the way to "
+            + escapeHtml(email) + ".";
+        }
+      } catch (err) {
+        if (status) status.textContent = err.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Send message";
+      }
+    });
+  }
+
   // Checkout modal
   const modal = $("#checkout-modal");
   let pending = null;

@@ -367,6 +367,9 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
 
+/* ---------- Support ---------- */
+.support-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+
 /* ---------- Admin ---------- */
 .admin-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
 .card { padding: 20px; }
@@ -432,6 +435,7 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); box-sha
   .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--line-2); }
   .cta-band { flex-direction: column; align-items: flex-start; }
   .pricing { grid-template-columns: 1fr; }
+  .support-grid { grid-template-columns: 1fr; }
   .filterbar { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .admin-grid { grid-template-columns: 1fr; }
